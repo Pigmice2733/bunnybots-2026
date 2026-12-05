@@ -5,6 +5,7 @@
 package frc.robot;
 
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import frc.robot.util.GainConfig;
 
 /**
  * The Constants class provides a convenient place for teams to hold robot-wide numerical or boolean
@@ -36,6 +37,14 @@ public final class Constants {
     public static final double ELEVATOR_SET_ONE = 0;
     public static final double ELEVATOR_SET_TWO = 0;
     public static final double ELEVATOR_SET_THREE = 0;
+
+    public static final double ELEVATOR_KP = 0;
+    public static final double ELEVATOR_KI = 0;
+    public static final double ELEVATOR_KD = 0;
+    public static final double ELEVATOR_KG = 0;
+
+    public static final GainConfig ELEVATOR_GAINS = new GainConfig("Elevator", 
+      ELEVATOR_KP, ELEVATOR_KI, ELEVATOR_KD, 0, 0, 0, ELEVATOR_KG);
   }
 
   public static final class CanConfig {
