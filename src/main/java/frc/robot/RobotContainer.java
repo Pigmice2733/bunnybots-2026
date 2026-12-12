@@ -44,6 +44,7 @@ public class RobotContainer {
     robotOriented = false;
 
     configureBindings();
+    configureDefaultCommands();
   }
 
     public void configureDefaultCommands() {
