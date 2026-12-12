@@ -28,6 +28,7 @@ public class DriveJoysticks extends Command {
     if (robotOriented.getAsBoolean()) {
       dvt.drive(new ChassisSpeeds(x.getAsDouble(), y.getAsDouble(), r.getAsDouble()));
     } else {
+      System.out.println("Driving; controller values at x = " + x.getAsDouble() + ", y = " + y.getAsDouble() + ", r = " + r.getAsDouble());
       dvt.driveFieldOriented(new ChassisSpeeds(x.getAsDouble(), y.getAsDouble(), r.getAsDouble()));
     }
   }
