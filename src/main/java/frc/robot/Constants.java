@@ -28,7 +28,7 @@ public final class Constants {
   }
 
   public static final class DrivetrainConfig {
-    public static final double MAX_DRIVE_SPEED = 10.0;
+    public static final double MAX_DRIVE_SPEED = 10;
     public static final double MAX_TURN_SPEED = 2.0 * Math.PI; // rad/s
   }
 
