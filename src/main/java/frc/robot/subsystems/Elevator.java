@@ -3,6 +3,8 @@ package frc.robot.subsystems;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
+import com.revrobotics.PersistMode;
+import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkMax;
 
 import edu.wpi.first.wpilibj.DigitalInput;
@@ -25,10 +27,12 @@ public class Elevator extends SubsystemBase{
     public Elevator() {
 
         motor = new SparkMax(CanConfig.ELEVATOR_ID, MotorType.kBrushless);
-        config.inverted(false);
 
         config = new SparkMaxConfig();
+        config.inverted(false);
         config.idleMode(IdleMode.kBrake);
+        
+        motor.configure(config, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
 
         gains = ElevatorConfig.ELEVATOR_GAINS;
         gains.configSparkMax(motor, config);
@@ -64,7 +68,7 @@ public class Elevator extends SubsystemBase{
 
     public void setSpeed() {
         updateSpeed();
-        motor.set(targetSpeed);;
+        motor.set(targetSpeed);
     }
 
     public boolean getSwitch() {

@@ -44,6 +44,20 @@ public final class Constants {
 
   public static final class IntakeConfig {
     public static final double INTAKE_SPEED = 0.5;
+
+    public static final double INTAKE_KP_STANDARD = 0;
+    public static final double INTAKE_KI_STANDARD = 0;
+    public static final double INTAKE_KD_STANDARD = 0;
+
+    public static final double INTAKE_KP_STALL = 0;
+    public static final double INTAKE_KI_STALL = 0;
+    public static final double INTAKE_KD_STALL = 0;
+
+    public static final GainConfig INTAKE_GAINS_STANDARD = new GainConfig("Intake - Standard", 
+      INTAKE_KP_STANDARD, INTAKE_KI_STANDARD, INTAKE_KD_STANDARD);
+      
+    public static final GainConfig INTAKE_GAINS_STALL = new GainConfig("Intake - Stall", 
+      INTAKE_KP_STALL, INTAKE_KI_STALL, INTAKE_KD_STALL);
   }
 
   public static final class ElevatorConfig {
