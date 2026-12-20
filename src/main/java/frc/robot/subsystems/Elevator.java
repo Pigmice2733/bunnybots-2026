@@ -1,10 +1,11 @@
 package frc.robot.subsystems;
 
-import com.ctre.phoenix6.configs.TalonFXConfiguration;
-import com.ctre.phoenix6.controls.PositionVoltage;
-import com.ctre.phoenix6.hardware.TalonFX;
-import com.ctre.phoenix6.signals.NeutralModeValue;
+import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.spark.config.SparkMaxConfig;
+import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
+import com.revrobotics.spark.SparkMax;
 
+import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 import frc.robot.Constants.CanConfig;
@@ -13,49 +14,65 @@ import frc.robot.util.GainConfig;
 
 public class Elevator extends SubsystemBase{
 
-    private TalonFX motor;
-    private TalonFXConfiguration config;
+    private SparkMax motor;
+    private SparkMaxConfig config;
     private GainConfig gains;
 
-    double targetPosition;
-    double speed;
-    double currentHeight = 0;
+    private DigitalInput limitSwitch;
 
-    PositionVoltage positionRequest;
+    private double targetSpeed;
 
     public Elevator() {
 
-        motor = new TalonFX(CanConfig.Elevator_ID);
+        motor = new SparkMax(CanConfig.ELEVATOR_ID, MotorType.kBrushless);
+        config.inverted(false);
 
-        config = new TalonFXConfiguration();
-        config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
+        config = new SparkMaxConfig();
+        config.idleMode(IdleMode.kBrake);
 
         gains = ElevatorConfig.ELEVATOR_GAINS;
-        gains.configTalonFXSlot0(motor, config);
+        gains.configSparkMax(motor, config);
 
-        positionRequest = new PositionVoltage(0);
+        limitSwitch = new DigitalInput(ElevatorConfig.LIMIT_SWITCH_CHANNEL);
         
     }
 
     @Override
     public void periodic() {
         updateEntries();
-        setHeight();
-    }
-
-    public void setHeight() {
-        motor.setControl(positionRequest.withPosition(calculateRotations(targetPosition)));
-    }
-
-    public void setTargetHeight(double targetHeight) {
-        targetPosition = targetHeight;
-    }
-
-    private double calculateRotations(double height) {
-        return height/Constants.ElevatorConfig.ELEVATOR_RISE_RATIO;
+        setSpeed();
     }
 
     private void updateEntries() {
-        Constants.sendNumberToElastic("Elevator Speed", motor.getVelocity().getValueAsDouble(), 3);
+        Constants.sendNumberToElastic("Elevator Speed", getSpeed(), 3);
+        Constants.sendNumberToElastic("Elevator Target Speed", targetSpeed, 3);
+
+        Constants.sendBooleanToElastic("Elevator Limit Switch", getSwitch());
     }
+
+    private void updateSpeed() {
+        if (getSwitch()) {
+            if (targetSpeed < 0) {
+                targetSpeed = 0;
+            }
+        }
+    }
+    
+    public void setTargetSpeed(double speed) {
+        targetSpeed = speed;
+    }
+
+    public void setSpeed() {
+        updateSpeed();
+        motor.set(targetSpeed);;
+    }
+
+    public boolean getSwitch() {
+        return !limitSwitch.get();
+    }
+
+    public double getSpeed() {
+        return motor.getEncoder().getVelocity();
+    }
+
 }

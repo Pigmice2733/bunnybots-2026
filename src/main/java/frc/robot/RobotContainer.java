@@ -5,8 +5,15 @@
 package frc.robot;
 
 import frc.robot.commands.DriveJoysticks;
+import frc.robot.commands.DriveToPose;
+import frc.robot.commands.ElevatorControl;
 import frc.robot.subsystems.*;
+import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Transform2d;
+import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
@@ -20,8 +27,8 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
 public class RobotContainer {
 
   private Drivetrain drivetrain;
-  // private Elevator elevator;
-  // private Intake intake;
+  private Elevator elevator;
+  private Intake intake;
   // private Pivot pivot;
 
   private final CommandXboxController driver;
@@ -30,11 +37,13 @@ public class RobotContainer {
 
   private boolean robotOriented;
 
+  private SendableChooser<Command> autoChooser;
+
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
     drivetrain = new Drivetrain();
-    // elevator = new Elevator();
-    // intake = new Intake();
+    elevator = new Elevator();
+    intake = new Intake();
     // pivot = new Pivot();
 
     driver = new CommandXboxController(0);
@@ -43,8 +52,11 @@ public class RobotContainer {
 
     robotOriented = false;
 
+    autoChooser = new SendableChooser<Command>();
+
     configureBindings();
     configureDefaultCommands();
+    buildAutoChooser();
   }
 
     public void configureDefaultCommands() {
@@ -54,6 +66,9 @@ public class RobotContainer {
                 controls::getDriveSpeedY,
                 controls::getTurnSpeed,
                 () -> robotOriented));
+        
+        elevator.setDefaultCommand(new ElevatorControl(elevator, controls::getElevatorSpeed));
+        // pivot.setDefaultCommand(new PivotControl(pivot, controls::getPivotSpeed));
     }
 
   /**
@@ -70,6 +85,20 @@ public class RobotContainer {
     driver.a().onTrue(new InstantCommand(() -> drivetrain.zeroGyroWithAlliance()));
 
     // OPERATOR
+    operator.y().onTrue(new InstantCommand(() -> intake.toggle()));
+    operator.b().onTrue(new InstantCommand(() -> intake.intake()));
+    operator.a().onTrue(new InstantCommand(() -> intake.outtake()));
+    operator.x().onTrue(intake.jostle());
+  }
+
+  private void buildAutoChooser() {
+
+    autoChooser.setDefaultOption("None", Commands.none());
+    autoChooser.addOption("Drive Forward",
+      new DriveToPose(drivetrain, new Transform2d(6.5, 0, new Rotation2d(0))));
+
+    SmartDashboard.putData("Auto Chooser", autoChooser);
+
   }
 
   /**
@@ -78,6 +107,6 @@ public class RobotContainer {
    * @return the command to run in autonomous
    */
   public Command getAutonomousCommand() {
-    return null;
+    return autoChooser.getSelected();
   }
 }

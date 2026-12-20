@@ -4,6 +4,7 @@
 
 package frc.robot;
 
+import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.util.GainConfig;
 
@@ -17,12 +18,17 @@ import frc.robot.util.GainConfig;
  */
 public final class Constants {
 
-    public static final double AXIS_THRESHOLD = 0.1;
+  public static final double AXIS_THRESHOLD = 0.1;
 
   public static void sendNumberToElastic(String name, double num, double places) {
-        double newNum = Math.round(num * Math.pow(10, places)) / Math.pow(10, places);
-        SmartDashboard.putNumber(name, newNum);
-    }
+    double newNum = Math.round(num * Math.pow(10, places)) / Math.pow(10, places);
+    SmartDashboard.putNumber(name, newNum);
+  }
+
+  public static void sendBooleanToElastic(String name, boolean val) {
+    SmartDashboard.putBoolean(name, val);
+  }
+
   public static final class OperatorConstants {
     public static final int kDriverControllerPort = 0;
   }
@@ -30,6 +36,10 @@ public final class Constants {
   public static final class DrivetrainConfig {
     public static final double MAX_DRIVE_SPEED = 10.0;
     public static final double MAX_TURN_SPEED = 2.0 * Math.PI; // rad/s
+
+    public static final PIDController DRIVE_PID = new PIDController(3.5, 0, 1.3);
+    public static final PIDController TURN_PID = new PIDController(3.5, 0, 0.1);
+
   }
 
   public static final class IntakeConfig {
@@ -42,23 +52,27 @@ public final class Constants {
     public static final double ELEVATOR_SET_TWO = 0;
     public static final double ELEVATOR_SET_THREE = 0;
 
-    public static final double ELEVATOR_KP = 0;
+    public static final double ELEVATOR_KP = 0.5;
     public static final double ELEVATOR_KI = 0;
     public static final double ELEVATOR_KD = 0;
     public static final double ELEVATOR_KG = 0;
 
     public static final GainConfig ELEVATOR_GAINS = new GainConfig("Elevator", 
       ELEVATOR_KP, ELEVATOR_KI, ELEVATOR_KD, 0, 0, 0, ELEVATOR_KG);
+
+    public static final int LIMIT_SWITCH_CHANNEL = 0;
+
+    public static final double ELEVATOR_SPEED_COEFFICIENT = 2;
   }
 
   public static final class CanConfig {
-    public static final int INTAKE_ID = 20;
+    public static final int INTAKE_ID = 23;
     public static final int PIVOT_ID = 21;
-    public static final int Elevator_ID = 22;
+    public static final int ELEVATOR_ID = 20;
   }
 
   public static final class PivotConfig {
-  
+    public static final double PIVOT_SPEED_COEFFICIENT = 2;
   }
 
 }

@@ -6,6 +6,8 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.Constants.DrivetrainConfig;
+import frc.robot.Constants.ElevatorConfig;
+import frc.robot.Constants.PivotConfig;
 
 @SuppressWarnings("unused")
 public class Controls {
@@ -49,7 +51,7 @@ public class Controls {
     public double getTurnSpeed() {
         double joystickTurn = MathUtil.applyDeadband(driver.getRightX(), threshold);
 
-        return -joystickTurn * DrivetrainConfig.MAX_TURN_SPEED;
+        return joystickTurn * DrivetrainConfig.MAX_TURN_SPEED;
     }
 
     /**
@@ -58,5 +60,15 @@ public class Controls {
      */
     public boolean getRobotOrientedMode() {
         return driver.rightBumper().getAsBoolean();
+    }
+
+    public double getElevatorSpeed() {
+        double joystickSpeed = MathUtil.applyDeadband(operator.getLeftY(), threshold);
+        return joystickSpeed * ElevatorConfig.ELEVATOR_SPEED_COEFFICIENT;
+    }
+
+    public double getPivotSpeed() {
+        double joystickSpeed = MathUtil.applyDeadband(operator.getRightY(), threshold);
+        return joystickSpeed * PivotConfig.PIVOT_SPEED_COEFFICIENT;
     }
 }

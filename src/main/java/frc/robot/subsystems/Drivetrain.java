@@ -77,11 +77,6 @@ public class Drivetrain extends SubsystemBase {
   private Pose2d robotPose;
 
   /**
-   * PID values for the drivetrain.
-   */
-  private PIDConstants pidConstants;
-
-  /**
    * Whether the current alliance station is blue or not.
    */
   private boolean blueAlliance;
@@ -547,6 +542,25 @@ public class Drivetrain extends SubsystemBase {
    */
   public void drive(ChassisSpeeds velocity) {
     swerve.drive(velocity);
+  }
+
+  /**
+   * Drives the robot in field-oriented mode by creating a ChassisSpeeds object.
+   * Positive X is away from the alliance wall; positive Y is left from the
+   * driver's perspective.
+   */
+  public void driveField(double driveSpeedX, double driveSpeedY, double turnSpeed) {
+    // System.out.println("Driving. x speed " + driveSpeedX + ", y speed " +
+    // driveSpeedY + ", turn speed " + turnSpeed);
+    swerve.driveFieldOriented(new ChassisSpeeds(driveSpeedX, driveSpeedY, turnSpeed));
+  }
+
+  /**
+   * Drives the robot in robot-oriented mode by creating a ChassisSpeeds object.
+   * Positive X is robot's forward; positive Y is robot's left.
+   */
+  public void driveRobot(double driveSpeedX, double driveSpeedY, double turnSpeed) {
+    swerve.drive(new ChassisSpeeds(driveSpeedX, driveSpeedY, turnSpeed));
   }
 
   /**
